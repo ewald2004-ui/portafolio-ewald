@@ -1,6 +1,6 @@
 /* Archivo generado por scripts/sync_behance.py. No editar a mano. */
 window.BEHANCE_DATA = {
-  "generatedAt": "2026-11-20T16:34:34+00:00",
+  "generatedAt": "2026-11-21T15:50:52+00:00",
   "source": "https://www.behance.net/v3/graphql",
   "profile": {
     "username": "ewaldzv",
@@ -126,7 +126,8 @@ window.BEHANCE_DATA = {
       "media": [
         {
           "type": "video",
-          "src": "assets/projects/258750569/m1514227741.mp4"
+          "src": "assets/projects/258750569/m1514227741.mp4",
+          "poster": "assets/projects/258750569/m1514227741-poster.jpg"
         }
       ]
     },
