@@ -13,7 +13,8 @@ data/behance.js             Los mismos datos, para cargar con <script> (funciona
 assets/projects/<id>.webp   Portadas descargadas, nombradas por ID de proyecto
 assets/projects/<id>/       Imágenes y videos completos de cada proyecto (galería)
 assets/img/avatar.jpg       Retrato usado en "Sobre mí"
-assets/img/hero.jpg         Imagen grande de portada (hero) y de las vistas previas al compartir
+assets/video/hero-caribe.mp4 Video en loop del hero (ancho completo)
+assets/img/hero-caribe-poster.jpg  Portada del video y vista previa al compartir
 scripts/sync_behance.py     Sincronizador con Behance (solo Python 3, sin dependencias)
 .github/workflows/          Actualización automática diaria con GitHub Actions
 ```
@@ -87,9 +88,13 @@ Cada ejecución imprime cuántos proyectos encontró y qué archivos descargó.
 - **Correcciones de títulos**: `TITLE_FIXES` (`scripts/sync_behance.py`) reemplaza
   títulos por ID de proyecto. Sirve para corregir erratas de Behance y para
   distinguir proyectos que se llamaban igual. Se aplica en cada sincronización.
-- **Imagen del hero**: es fija (`assets/img/hero.jpg`) y no cambia con la
-  sincronización. Para reemplazarla, guarda la nueva imagen con ese mismo nombre
-  (idealmente 1280 px de ancho, formato 16:9 y menos de 300 KB).
+- **Video del hero**: es fijo (`assets/video/hero-caribe.mp4`), no cambia con la
+  sincronización. Reproduce en loop, sin sonido y en línea; si el visitante tiene
+  activado “reducir movimiento”, se muestra `assets/img/hero-caribe-poster.jpg`.
+  El clip es un recorte de 12 s de “Top View of Caribbean Seacoast” de
+  [Pexels](https://www.pexels.com/video/top-view-of-caribbean-seacoast-11816858/)
+  (licencia gratuita). Para reemplazarlo, guarda el video nuevo con el mismo nombre
+  y actualiza el *poster* si corresponde.
 - **Proyectos**: se muestran todos los del perfil (hoy 73). Las portadas se descargan
   al repositorio, así que el sitio no depende de Behance para cargar.
 
