@@ -163,7 +163,19 @@
     font-size:clamp(3.4rem,8.6vw,8.6rem);
     line-height:.88;letter-spacing:-.03em;margin:.18em 0 0;
   }
-  .hero-title em{font-style:italic;color:var(--accent-soft)}
+  .hero-title .title-line{display:block;opacity:0;transform:translateY(.28em)}
+  .hero-title.in .title-line{animation:titleLineIn 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-title.in .title-line:nth-child(2){animation-delay:.28s}
+  .hero-title.in .title-line:nth-child(3){animation-delay:.56s}
+  @keyframes titleLineIn{to{opacity:1;transform:none}}
+  .hero-title em{
+    font-style:italic;
+    background:linear-gradient(100deg,var(--accent-soft) 20%,#fff8f4 50%,var(--accent-soft) 80%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:titleShine 9s ease-in-out 2s infinite alternate;
+  }
+  @keyframes titleShine{from{background-position:0% 50%}to{background-position:100% 50%}}
   .hero-lede{
     max-width:38ch;margin:clamp(24px,3vw,38px) 0 0;
     font-size:clamp(1rem,1.25vw,1.15rem);color:#cfcac1;
@@ -498,6 +510,8 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     .reveal,.card{opacity:1;transform:none}
+    .hero-title.in .title-line{animation:none!important;opacity:1!important;transform:none!important}
+    .hero-title em{animation:none!important;background:none!important;color:var(--accent-soft)!important;-webkit-text-fill-color:currentColor}
   }
 </style>
 </head>
@@ -530,7 +544,11 @@
     </video>
     <div class="wrap hero-grid">
       <p class="eyebrow reveal">Director de Arte · Santiago, Chile</p>
-      <h1 class="hero-title reveal"><em>Ewald</em><br>Zamorano<br>Valero</h1>
+      <h1 class="hero-title reveal">
+        <span class="title-line"><em>Ewald</em></span>
+        <span class="title-line">Zamorano</span>
+        <span class="title-line">Valero</span>
+      </h1>
       <p class="hero-lede reveal">
         Diseño gráfico y dirección de arte para campañas, IA Generativa, marcas y
         proyectos inmobiliarios. Ideas simples, ejecutadas con oficio.
