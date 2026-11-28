@@ -13,8 +13,8 @@ data/behance.js             Los mismos datos, para cargar con <script> (funciona
 assets/projects/<id>.webp   Portadas descargadas, nombradas por ID de proyecto
 assets/projects/<id>/       Imágenes y videos completos de cada proyecto (galería)
 assets/img/avatar.jpg       Retrato usado en "Sobre mí"
-assets/video/hero-caribe.mp4 Video en loop del hero (ancho completo)
-assets/img/hero-caribe-poster.jpg  Portada del video y vista previa al compartir
+assets/video/hero-oceano-real-loop.mp4 Video en loop del hero (1080p, ancho completo)
+assets/img/hero-oceano-real-poster.jpg  Portada del video y vista previa al compartir
 scripts/sync_behance.py     Sincronizador con Behance (solo Python 3, sin dependencias)
 .github/workflows/          Actualización automática cada 15 min con GitHub Actions
 ```
@@ -89,13 +89,16 @@ Cada ejecución imprime cuántos proyectos encontró y qué archivos descargó.
 - **Correcciones de títulos**: `TITLE_FIXES` (`scripts/sync_behance.py`) reemplaza
   títulos por ID de proyecto. Sirve para corregir erratas de Behance y para
   distinguir proyectos que se llamaban igual. Se aplica en cada sincronización.
-- **Video del hero**: es fijo (`assets/video/hero-caribe.mp4`), no cambia con la
+- **Video del hero**: es fijo (`assets/video/hero-oceano-real-loop.mp4`), no cambia con la
   sincronización. Reproduce en loop, sin sonido y en línea; si el visitante tiene
-  activado “reducir movimiento”, se muestra `assets/img/hero-caribe-poster.jpg`.
-  El clip es un recorte de 12 s de “Top View of Caribbean Seacoast” de
-  [Pexels](https://www.pexels.com/video/top-view-of-caribbean-seacoast-11816858/)
-  (licencia gratuita). Para reemplazarlo, guarda el video nuevo con el mismo nombre
-  y actualiza el *poster* si corresponde.
+  activado “reducir movimiento”, se muestra `assets/img/hero-oceano-real-poster.jpg`.
+  Es footage real: un recorte de 10 s en 1080p/30 fps de “A Person Swimming Underwater”
+  de [Pexels](https://www.pexels.com/video/a-person-swimming-underwater-4300092/)
+  (licencia gratuita para uso comercial). El último 1,2 s se disuelve hacia el inicio,
+  así que el loop no muestra el corte. Los textos sobre el video son blancos y no
+  llevan sombra; el contraste viene del azul verdoso natural del footage.
+  Para reemplazarlo, guarda el video nuevo con el mismo nombre y actualiza el
+  *poster* si corresponde.
 - **Proyectos**: se muestran todos los del perfil (hoy 73). Las portadas se descargan
   al repositorio, así que el sitio no depende de Behance para cargar.
 
