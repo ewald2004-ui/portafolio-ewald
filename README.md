@@ -16,7 +16,7 @@ assets/img/avatar.jpg       Retrato usado en "Sobre mí"
 assets/video/hero-caribe.mp4 Video en loop del hero (ancho completo)
 assets/img/hero-caribe-poster.jpg  Portada del video y vista previa al compartir
 scripts/sync_behance.py     Sincronizador con Behance (solo Python 3, sin dependencias)
-.github/workflows/          Actualización automática diaria con GitHub Actions
+.github/workflows/          Actualización automática cada 15 min con GitHub Actions
 ```
 
 ## Cómo verlo
@@ -25,8 +25,9 @@ Abre `index.html` con doble clic. No necesita servidor ni instalar nada.
 
 ## Actualización automática
 
-El flujo de trabajo `.github/workflows/sync-behance.yml` corre todos los días a las
-08:00 UTC y también se puede lanzar a mano desde la pestaña **Actions** de GitHub:
+El flujo de trabajo `.github/workflows/sync-behance.yml` corre cada 15 minutos
+(minutos 3, 18, 33 y 48) y también se puede lanzar a mano desde la pestaña
+**Actions** de GitHub:
 
 1. Lee todos los proyectos del perfil público de Behance (GraphQL paginado) y la
    página del perfil.

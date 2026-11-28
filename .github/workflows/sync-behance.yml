@@ -2,8 +2,8 @@ name: Sincronizar con Behance
 
 on:
   schedule:
-    # Todos los días a las 08:00 UTC (05:00 en Chile).
-    - cron: "0 8 * * *"
+    # Cada 15 minutos, con desfase de 3 para evitar la hora punta de GitHub.
+    - cron: "3,18,33,48 * * * *"
   workflow_dispatch:
 
 permissions:
