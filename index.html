@@ -569,8 +569,7 @@
       <div class="hero-tag reveal"><span class="dot"></span> Disponible para freelance</div>
       <div class="hero-stats reveal">
         <div class="stat"><strong id="statProjects">73</strong><span>Proyectos</span></div>
-        <div class="stat"><strong id="statViews">1,5K</strong><span>Vistas</span></div>
-        <div class="stat"><strong id="statAppreciations">51</strong><span>Apreciaciones</span></div>
+        <div class="stat"><strong>+40</strong><span>Marcas</span></div>
         <div class="stat"><strong id="statAgencies">6</strong><span>Agencias</span></div>
       </div>
     </div>
@@ -1039,15 +1038,8 @@
   });
 
   /* Estadísticas, proyecto destacado y fecha de sincronización */
-  function formatCompact(n) {
-    return n >= 1000 ? (n / 1000).toFixed(1).replace(".", ",") + "K" : String(n);
-  }
-
   function fillFromData() {
-    const stats = profile.stats || {};
     document.getElementById("statProjects").textContent = projects.length;
-    document.getElementById("statViews").textContent = formatCompact(stats.views || 0);
-    document.getElementById("statAppreciations").textContent = stats.appreciations || 0;
     const agencies = (profile.agencies || []).length;
     if (agencies) document.getElementById("statAgencies").textContent = agencies;
 
