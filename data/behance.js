@@ -1,6 +1,6 @@
 /* Archivo generado por scripts/sync_behance.py. No editar a mano. */
 window.BEHANCE_DATA = {
-  "generatedAt": "2026-12-01T13:25:38+00:00",
+  "generatedAt": "2026-12-01T16:33:23+00:00",
   "source": "https://www.behance.net/v3/graphql",
   "profile": {
     "username": "ewaldzv",
@@ -296,8 +296,8 @@ window.BEHANCE_DATA = {
     },
     {
       "id": "257691661",
-      "title": "Campaña Endometriosis 2 Laboratorios ABBOTT",
-      "full": "Campaña Endometriosis 2 Laboratorios ABBOTT",
+      "title": "Campaña Endometriosis 2 / Laboratorios ABBOTT",
+      "full": "Campaña Endometriosis 2 / Laboratorios ABBOTT",
       "url": "https://www.behance.net/gallery/257691661/Campana-Endometriosis-2-Laboratorios-ABBOTT",
       "publishedOn": 1793127863,
       "year": 2026,
