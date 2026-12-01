@@ -1,6 +1,6 @@
 /* Archivo generado por scripts/sync_behance.py. No editar a mano. */
 window.BEHANCE_DATA = {
-  "generatedAt": "2026-12-01T00:24:01+00:00",
+  "generatedAt": "2026-12-01T13:25:38+00:00",
   "source": "https://www.behance.net/v3/graphql",
   "profile": {
     "username": "ewaldzv",
@@ -110,6 +110,23 @@ window.BEHANCE_DATA = {
           "type": "video",
           "src": "assets/projects/257690171/m1505511617.mp4",
           "poster": "assets/projects/257690171/m1505511617-poster.jpg"
+        }
+      ]
+    },
+    {
+      "id": "259303827",
+      "title": "Proyecto Caipira / Video Presentación - Book",
+      "full": "Proyecto Caipira / Video Presentación - Book",
+      "url": "https://www.behance.net/gallery/259303827/Proyecto-Caipira-Video-Presentacion-Book",
+      "publishedOn": 1796131264,
+      "year": 2026,
+      "category": "Videos",
+      "color": "#d99b4c",
+      "img": "assets/projects/259303827.webp",
+      "media": [
+        {
+          "type": "video",
+          "src": "assets/projects/259303827/m1518471243.mp4"
         }
       ]
     },
