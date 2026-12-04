@@ -1,6 +1,6 @@
 /* Archivo generado por scripts/sync_behance.py. No editar a mano. */
 window.BEHANCE_DATA = {
-  "generatedAt": "2026-12-02T14:06:42+00:00",
+  "generatedAt": "2026-12-04T16:42:53+00:00",
   "source": "https://www.behance.net/v3/graphql",
   "profile": {
     "username": "ewaldzv",
@@ -1714,10 +1714,6 @@ window.BEHANCE_DATA = {
         {
           "type": "image",
           "src": "assets/projects/57495867/m338508859.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/projects/57495867/m338508857.jpg"
         }
       ]
     },
