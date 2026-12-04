@@ -209,8 +209,11 @@
   .stat strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.4rem);line-height:1}
   .stat span{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#fff}
 
-  .hero-tag{
+  .hero-tags{
     position:relative;z-index:2;margin-top:24px;
+    display:flex;flex-wrap:wrap;gap:10px 22px;
+  }
+  .hero-tag{
     font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
     display:inline-flex;align-items:center;gap:8px;
   }
@@ -557,8 +560,9 @@
       <p class="hero-lede reveal">
         Soy Director de Arte con experiencia en diseño y producción gráfica, me
         especializo en dirección de arte generativa y producción de videos con
-        IA. Desarrollo propuestas visuales creativas que conecten con las
-        audiencias y que representen de manera efectiva el mensaje de la marca.
+        IA. Tengo mi propio Macbook M5 con licencias de Adobe y licencias de
+        inteligencia artificial que pongo a disposición a las marcas que
+        soliciten mis servicios.
       </p>
       <div class="hero-actions reveal">
         <a class="btn btn-primary" href="#proyectos">
@@ -566,7 +570,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
       </div>
-      <div class="hero-tag reveal"><span class="dot"></span> Disponible para freelance</div>
+      <div class="hero-tags reveal">
+        <span class="hero-tag"><span class="dot"></span> Disponible para freelance</span>
+        <span class="hero-tag"><span class="dot"></span> Director de Arte Externo</span>
+      </div>
       <div class="hero-stats reveal">
         <div class="stat"><strong id="statProjects">73</strong><span>Proyectos</span></div>
         <div class="stat"><strong>+40</strong><span>Marcas</span></div>
