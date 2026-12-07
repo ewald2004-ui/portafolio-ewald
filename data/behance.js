@@ -1,6 +1,6 @@
 /* Archivo generado por scripts/sync_behance.py. No editar a mano. */
 window.BEHANCE_DATA = {
-  "generatedAt": "2026-12-07T20:58:24+00:00",
+  "generatedAt": "2026-12-07T21:08:22+00:00",
   "source": "https://www.behance.net/v3/graphql",
   "profile": {
     "username": "ewaldzv",
@@ -1014,7 +1014,7 @@ window.BEHANCE_DATA = {
       "year": 2026,
       "category": "Proyecto",
       "color": "#6d4c2a",
-      "img": "assets/projects/259610297.jpg",
+      "img": "assets/projects/259610297.webp",
       "media": [
         {
           "type": "video",
