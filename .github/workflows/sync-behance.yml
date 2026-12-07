@@ -87,7 +87,9 @@ jobs:
           done
 
       - name: Encadenar la siguiente ejecución
-        if: always() && (github.event_name != 'workflow_dispatch' || inputs.continuo)
+        # Solo encadena si la ejecución terminó por sí sola. Si otra ejecución la
+        # canceló, la cadena ya continúa con esa otra y no debe duplicarse.
+        if: ${{ !cancelled() && (github.event_name != 'workflow_dispatch' || inputs.continuo) }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run sync-behance.yml --ref main
