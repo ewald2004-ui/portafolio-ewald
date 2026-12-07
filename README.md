@@ -25,8 +25,12 @@ Abre `index.html` con doble clic. No necesita servidor ni instalar nada.
 
 ## Actualización automática
 
-El flujo de trabajo `.github/workflows/sync-behance.yml` corre cada 15 minutos
-(minutos 3, 18, 33 y 48) y también se puede lanzar a mano desde la pestaña
+El flujo de trabajo `.github/workflows/sync-behance.yml` sincroniza **cada 15
+minutos de forma continua**. GitHub no respeta los cron de 15 minutos (los retrasa
+horas o incluso días), así que el flujo mantiene una ejecución viva que sincroniza
+y se vuelve a encadenar al terminar. El cron (`3,18,33,48`) queda solo como
+respaldo por si el bucle se detuviera, y un cambio en `scripts/sync_behance.py`
+reinicia el bucle de inmediato. También se puede lanzar a mano desde la pestaña
 **Actions** de GitHub:
 
 1. Lee todos los proyectos del perfil público de Behance (GraphQL paginado) y la
@@ -36,6 +40,10 @@ El flujo de trabajo `.github/workflows/sync-behance.yml` corre cada 15 minutos
    los archivos ya presentes se reutilizan.
 4. Regenera `data/behance.json` y `data/behance.js`.
 5. Hace commit solo si hubo cambios.
+
+Para detener la sincronización automática, desactiva el workflow en **Actions →
+Sincronizar con Behance → ⋯ → Disable workflow**. Si solo cancelas una ejecución,
+el bucle puede reiniciarse con el cron de respaldo.
 
 Para activarlo:
 

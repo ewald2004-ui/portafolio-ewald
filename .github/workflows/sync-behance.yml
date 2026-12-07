@@ -1,13 +1,25 @@
 name: Sincronizar con Behance
 
 on:
+  # Respaldo: si el bucle continuo se detuviera, el cron lo vuelve a iniciar.
+  # El planificador de GitHub no es puntual, por eso el bucle es la vía principal.
   schedule:
-    # Cada 15 minutos, con desfase de 3 para evitar la hora punta de GitHub.
     - cron: "3,18,33,48 * * * *"
   workflow_dispatch:
+    inputs:
+      continuo:
+        description: "Seguir sincronizando en bucle durante ~5 horas"
+        type: boolean
+        default: true
+  # Un cambio en el sincronizador reinicia el bucle de inmediato.
+  push:
+    paths:
+      - ".github/workflows/sync-behance.yml"
+      - "scripts/sync_behance.py"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: sync-behance
@@ -16,6 +28,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    # GitHub corta los jobs a las 6 horas; el bucle termina antes y se encadena.
+    timeout-minutes: 350
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -25,17 +39,55 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Leer Behance y regenerar datos
-        run: python3 scripts/sync_behance.py
-
-      - name: Guardar cambios
+      - name: Sincronizar en bucle continuo
+        env:
+          # 15 minutos entre sincronizaciones; ~4 h 40 min por ejecución.
+          INTERVALO: "900"
+          DURACION: ${{ github.event_name == 'workflow_dispatch' && inputs.continuo == false && 1 || 16800 }}
         run: |
+          set -uo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data assets/projects
-          if git diff --cached --quiet; then
-            echo "Sin cambios: el portafolio ya está al día."
-            exit 0
-          fi
-          git commit -m "chore: sincronizar proyectos de Behance"
-          git push
+
+          fin=$((SECONDS + DURACION))
+          while [ "$SECONDS" -lt "$fin" ]; do
+            echo "::group::Sincronizando $(date -u +%FT%TZ)"
+
+            if timeout 900 python3 scripts/sync_behance.py; then
+              git add data assets/projects
+              if git diff --cached --quiet; then
+                echo "Sin cambios: el portafolio ya está al día."
+              else
+                git commit -m "chore: sincronizar proyectos de Behance"
+              fi
+
+              # Publica también cualquier commit pendiente de ciclos anteriores.
+              for intento in 1 2 3; do
+                if git pull --rebase --autostash origin main && git push; then
+                  break
+                fi
+                echo "No se pudo publicar (intento $intento); se reintenta..."
+                sleep 15
+              done
+            else
+              echo "La sincronización falló; se reintenta en el próximo ciclo."
+            fi
+
+            echo "::endgroup::"
+            restante=$((fin - SECONDS))
+            if [ "$restante" -le 0 ]; then
+              break
+            fi
+            espera=$INTERVALO
+            if [ "$restante" -lt "$espera" ]; then
+              espera=$restante
+            fi
+            echo "Próxima sincronización en ${espera}s."
+            sleep "$espera"
+          done
+
+      - name: Encadenar la siguiente ejecución
+        if: always() && (github.event_name != 'workflow_dispatch' || inputs.continuo)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run sync-behance.yml --ref main
