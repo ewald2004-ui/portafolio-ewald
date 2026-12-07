@@ -801,7 +801,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite">Correo copiado</div>
 
-<script src="data/behance.js"></script>
+<script>
+  /* Carga los datos con un parámetro único para evitar el caché del navegador. */
+  document.write('<script src="data/behance.js?v=' + Date.now() + '"><\/script>');
+</script>
 <script>
   /* Datos generados por scripts/sync_behance.py — se actualizan desde Behance. */
   const data = window.BEHANCE_DATA || { profile: {}, projects: [] };
