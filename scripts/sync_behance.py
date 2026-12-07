@@ -702,13 +702,25 @@ def main() -> int:
         log(f"no disponible ({exc}); se conservan las estadísticas anteriores")
 
     print("\n3/4 · Descargando portadas")
+    previous_images = {
+        str(p.get("id")): p.get("img")
+        for p in (previous.get("projects") or [])
+        if p.get("img")
+    }
     for project in projects:
-        preferred = (meta.get("covers") or {}).get(project["id"]) or project.get("cover")
-        if preferred:
-            project["img"] = download_cover(project, preferred)
+        pid = str(project["id"])
+        meta_cover = (meta.get("covers") or {}).get(pid)
+        if meta_cover:
+            project["img"] = download_cover(project, meta_cover)
         elif project.get("img"):
-            # Sin portada nueva disponible (p. ej. respaldo RSS): se conserva la actual.
+            # Respaldo RSS: ya trae su propia portada.
             pass
+        elif not meta and previous_images.get(pid) and (ROOT / previous_images[pid]).exists():
+            # Sin datos del perfil (p. ej. HTTP 403): se conserva la portada anterior
+            # para no alternar entre formatos en cada sincronización.
+            project["img"] = previous_images[pid]
+        elif project.get("cover"):
+            project["img"] = download_cover(project, project.get("cover"))
         else:
             project["img"] = ""
         project["color"] = project.get("color") or (
