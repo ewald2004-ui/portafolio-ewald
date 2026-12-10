@@ -165,6 +165,13 @@ TITLE_FIXES = {
     "57800611": "BBVA Hipotecario 120% — 2 de 2",
 }
 
+# Categorías forzadas por ID. Útil cuando el título no menciona la categoría;
+# se aplican en cada sincronización para que no se pierdan.
+CATEGORY_FIXES = {
+    # Es un video generativo con IA, aunque su título no diga "Video".
+    "259610297": "Videos",
+}
+
 
 def sort_key(project: dict) -> tuple[int, int, int, int]:
     """Destacado, categoría, destacado de videos y fecha descendente."""
@@ -681,6 +688,16 @@ def main() -> int:
             fixed_count += 1
     if fixed_count:
         log(f"{fixed_count} títulos corregidos")
+
+    # Categorías forzadas (p. ej. un video cuyo título no lo indica).
+    category_count = 0
+    for project in projects:
+        fixed_category = CATEGORY_FIXES.get(str(project.get("id")))
+        if fixed_category and project.get("category") != fixed_category:
+            project["category"] = fixed_category
+            category_count += 1
+    if category_count:
+        log(f"{category_count} categorías corregidas")
     projects.sort(key=sort_key)
 
     print("\n2/4 · Leyendo estadísticas del perfil")

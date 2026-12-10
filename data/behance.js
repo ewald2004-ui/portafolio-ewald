@@ -1,6 +1,6 @@
 /* Archivo generado por scripts/sync_behance.py. No editar a mano. */
 window.BEHANCE_DATA = {
-  "generatedAt": "2026-12-08T02:55:44+00:00",
+  "generatedAt": "2026-12-10T14:34:01+00:00",
   "source": "https://www.behance.net/v3/graphql",
   "profile": {
     "username": "ewaldzv",
@@ -110,6 +110,24 @@ window.BEHANCE_DATA = {
           "type": "video",
           "src": "assets/projects/257690171/m1505511617.mp4",
           "poster": "assets/projects/257690171/m1505511617-poster.jpg"
+        }
+      ]
+    },
+    {
+      "id": "259610297",
+      "title": "Viña Santa Helia - IA Generativa",
+      "full": "Viña Santa Helia - IA Generativa",
+      "url": "https://www.behance.net/gallery/259610297/Vina-Santa-Helia-IA-Generativa",
+      "publishedOn": 1796676987,
+      "year": 2026,
+      "category": "Videos",
+      "color": "#6d4c2a",
+      "img": "assets/projects/259610297.webp",
+      "media": [
+        {
+          "type": "video",
+          "src": "assets/projects/259610297/m1520960777.mp4",
+          "poster": "assets/projects/259610297/m1520960777-poster.jpg"
         }
       ]
     },
@@ -1002,24 +1020,6 @@ window.BEHANCE_DATA = {
         {
           "type": "image",
           "src": "assets/projects/257693605/m1505540195.jpg"
-        }
-      ]
-    },
-    {
-      "id": "259610297",
-      "title": "Viña Santa Helia - IA Generativa",
-      "full": "Viña Santa Helia - IA Generativa",
-      "url": "https://www.behance.net/gallery/259610297/Vina-Santa-Helia-IA-Generativa",
-      "publishedOn": 1796676987,
-      "year": 2026,
-      "category": "Proyecto",
-      "color": "#6d4c2a",
-      "img": "assets/projects/259610297.webp",
-      "media": [
-        {
-          "type": "video",
-          "src": "assets/projects/259610297/m1520960777.mp4",
-          "poster": "assets/projects/259610297/m1520960777-poster.jpg"
         }
       ]
     },
