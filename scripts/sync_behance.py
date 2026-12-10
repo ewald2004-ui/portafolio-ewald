@@ -19,6 +19,7 @@ Genera:
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -448,18 +449,26 @@ def download_cover(project: dict, preferred_url: str | None) -> str:
 
     content = fetch(url)
     ext = detect_extension(content)
-    filename = f"{project['id']}{ext}"
-    dest = IMG_DIR / filename
 
-    if dest.exists() and dest.read_bytes() == content:
+    # Si el contenido no cambió, se conserva el nombre actual; si cambió, se usa
+    # un nombre con hash para que el navegador no siga mostrando la portada vieja.
+    existing = sorted(
+        (f for f in IMG_DIR.glob(f"{project['id']}[-.]*") if f.is_file()),
+        key=lambda f: len(f.name),
+    )
+    same = next((f for f in existing if f.read_bytes() == content), None)
+    if same:
+        filename = same.name
         log(f"sin cambios · {filename}")
     else:
-        dest.write_bytes(content)
+        digest = hashlib.sha1(content).hexdigest()[:10]
+        filename = f"{project['id']}-{digest}{ext}"
+        (IMG_DIR / filename).write_bytes(content)
         log(f"descargada · {filename} ({len(content) // 1024} KB)")
 
-    # Si antes tenía otra extensión, se elimina.
-    for old in IMG_DIR.glob(f"{project['id']}.*"):
-        if old != dest:
+    # Elimina portadas anteriores de este proyecto (otra versión u otro formato).
+    for old in IMG_DIR.glob(f"{project['id']}[-.]*"):
+        if old.is_file() and old.name != filename:
             old.unlink()
 
     return f"assets/projects/{filename}"
@@ -726,18 +735,18 @@ def main() -> int:
     }
     for project in projects:
         pid = str(project["id"])
-        meta_cover = (meta.get("covers") or {}).get(pid)
-        if meta_cover:
-            project["img"] = download_cover(project, meta_cover)
+        preferred = (meta.get("covers") or {}).get(pid) or project.get("cover")
+        if preferred:
+            try:
+                project["img"] = download_cover(project, preferred)
+            except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+                log(f"sin portada {pid} ({exc}); se conserva la anterior")
+                project["img"] = previous_images.get(pid, "")
         elif project.get("img"):
             # Respaldo RSS: ya trae su propia portada.
             pass
-        elif not meta and previous_images.get(pid) and (ROOT / previous_images[pid]).exists():
-            # Sin datos del perfil (p. ej. HTTP 403): se conserva la portada anterior
-            # para no alternar entre formatos en cada sincronización.
+        elif previous_images.get(pid) and (ROOT / previous_images[pid]).exists():
             project["img"] = previous_images[pid]
-        elif project.get("cover"):
-            project["img"] = download_cover(project, project.get("cover"))
         else:
             project["img"] = ""
         project["color"] = project.get("color") or (
