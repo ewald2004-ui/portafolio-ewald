@@ -425,7 +425,7 @@
   .stage-arrow svg{width:15px;height:15px}
   .stage-prev{left:12px}
   .stage-next{right:12px}
-  .stage-arrow[hidden],.stage-count[hidden]{display:none}
+  .stage-arrow[hidden],.stage-count[hidden],.modal-thumbs[hidden]{display:none}
   .stage-count{
     position:absolute;bottom:12px;right:12px;border-radius:100px;padding:5px 11px;
     background:rgba(245,243,239,.9);border:1px solid var(--line-strong);color:#666666;
@@ -943,6 +943,7 @@
 
   function renderThumbs() {
     const items = projectMedia(projects[current]);
+    modalThumbs.hidden = items.length < 2;
     modalThumbs.innerHTML = items.map((m, i) => `
       <button type="button" data-index="${i}" aria-label="Ver archivo ${i + 1} de ${items.length}" aria-pressed="${i === mediaIndex}">
         ${m.type === "video"
@@ -954,6 +955,11 @@
       b.addEventListener("click", () => {
         mediaIndex = Number(b.dataset.index);
         renderMedia();
+        const item = projectMedia(projects[current])[mediaIndex];
+        if (item && item.type === "video") {
+          const video = stageMedia.querySelector("video");
+          if (video) video.play().catch(() => {});
+        }
       });
     });
   }
