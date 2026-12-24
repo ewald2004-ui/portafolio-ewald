@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T00:36:20+00:00",
+  "generatedAt": "2026-12-24T21:08:28+00:00",
   "source": "https://www.behance.net/v3/graphql",
   "profile": {
     "username": "ewaldzv",
@@ -111,6 +111,18 @@
           "poster": "assets/projects/257690171/m1505511617-poster.jpg"
         }
       ]
+    },
+    {
+      "id": "260441603",
+      "title": "Video Reel Presentación Motion Graphics",
+      "full": "Video Reel Presentación Motion Graphics",
+      "url": "https://www.behance.net/gallery/260441603/Video-Reel-Presentacion-Motion-Graphics",
+      "publishedOn": 1798146165,
+      "year": 2026,
+      "category": "Videos",
+      "color": "#f7f7fa",
+      "img": "assets/projects/260441603-4f20f99566.webp",
+      "media": []
     },
     {
       "id": "259610297",
