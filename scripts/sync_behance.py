@@ -316,11 +316,15 @@ def fetch_graphql_projects(token: str) -> list[dict]:
         " profileProjects(first: 12, after: $a) {"
         " nodes { id name url publishedOn"
         " covers { allAvailable { url width height } }"
-        " colors { r g b } }"
+        " colors { r g b }"
+        " modules { nodes { __typename"
+        " ... on ImageModule { id src }"
+        " ... on VideoModule { id src thumbnailUrl } } } }"
         " pageInfo { endCursor hasNextPage } } } }"
     )
     after: str | None = None
     nodes: list[dict] = []
+    modules_by_id: dict[str, list[dict]] = {}
     seen: set[str] = set()
 
     for page in range(1, 51):
@@ -335,6 +339,7 @@ def fetch_graphql_projects(token: str) -> list[dict]:
                 continue
             seen.add(pid)
             nodes.append(node)
+            modules_by_id[pid] = (node.get("modules") or {}).get("nodes") or []
 
         info = page_data.get("pageInfo") or {}
         log(f"página {page}: {len(page_nodes)} proyectos · acumulado {len(nodes)}")
@@ -374,7 +379,7 @@ def fetch_graphql_projects(token: str) -> list[dict]:
         )
 
     projects.sort(key=sort_key)
-    return projects
+    return projects, modules_by_id
 
 
 def fetch_profile_meta() -> dict:
@@ -546,27 +551,32 @@ def fetch_video(url: str) -> bytes:
 
 
 def fetch_project_media(
-    project: dict, token: str, previous_media: list[dict] | None = None
+    project: dict,
+    token: str,
+    previous_media: list[dict] | None = None,
+    nodes: list[dict] | None = None,
 ) -> list[dict]:
     """Descarga todas las imágenes y videos de un proyecto."""
     pid = str(project["id"])
-    try:
-        data = graphql_call(MODULES_QUERY, {"id": pid}, token)
-        nodes = (
-            (((data.get("data") or {}).get("project") or {}).get("modules") or {}).get(
-                "nodes"
+    if nodes is None:
+        # Respaldo si los módulos no vinieron en la consulta del perfil.
+        try:
+            data = graphql_call(MODULES_QUERY, {"id": pid}, token)
+            nodes = (
+                (((data.get("data") or {}).get("project") or {}).get("modules") or {}).get(
+                    "nodes"
+                )
+                or []
             )
-            or []
-        )
-    except (
-        urllib.error.URLError,
-        RuntimeError,
-        json.JSONDecodeError,
-        ValueError,
-        TimeoutError,
-    ) as exc:
-        log(f"contenido no disponible ({exc}); se conserva el anterior")
-        return previous_media or []
+        except (
+            urllib.error.URLError,
+            RuntimeError,
+            json.JSONDecodeError,
+            ValueError,
+            TimeoutError,
+        ) as exc:
+            log(f"contenido no disponible ({exc}); se conserva el anterior")
+            return previous_media or []
 
     media: list[dict] = []
     for node in nodes:
@@ -658,7 +668,7 @@ def main() -> int:
     print("1/4 · Leyendo proyectos de Behance")
     source = GRAPHQL_URL
     try:
-        projects = fetch_graphql_projects(token)
+        projects, modules_by_id = fetch_graphql_projects(token)
         log(f"{len(projects)} proyectos encontrados (GraphQL)")
     except (
         urllib.error.URLError,
@@ -668,6 +678,7 @@ def main() -> int:
         TimeoutError,
     ) as exc:
         source = FEED_URL
+        modules_by_id = {}
         log(f"GraphQL no disponible ({exc})")
         log("usando el feed RSS como respaldo")
         fresh = fetch_feed_projects()
@@ -765,7 +776,9 @@ def main() -> int:
     for project in projects:
         pid = str(project["id"])
         if source == GRAPHQL_URL:
-            media = fetch_project_media(project, token, previous_media.get(pid, []))
+            media = fetch_project_media(
+                project, token, previous_media.get(pid, []), modules_by_id.get(pid)
+            )
         else:
             media = previous_media.get(pid, [])
         project["media"] = media

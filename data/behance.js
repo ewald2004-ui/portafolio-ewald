@@ -1,6 +1,6 @@
 /* Archivo generado por scripts/sync_behance.py. No editar a mano. */
 window.BEHANCE_DATA = {
-  "generatedAt": "2026-12-24T21:08:28+00:00",
+  "generatedAt": "2026-12-24T21:09:25+00:00",
   "source": "https://www.behance.net/v3/graphql",
   "profile": {
     "username": "ewaldzv",
@@ -123,7 +123,12 @@ window.BEHANCE_DATA = {
       "category": "Videos",
       "color": "#f7f7fa",
       "img": "assets/projects/260441603-4f20f99566.webp",
-      "media": []
+      "media": [
+        {
+          "type": "video",
+          "src": "assets/projects/260441603/m1527897355.mp4"
+        }
+      ]
     },
     {
       "id": "259610297",
